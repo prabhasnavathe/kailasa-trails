@@ -226,7 +226,7 @@ export default function Blog() {
       <footer className="bg-slate-950 border-t border-white/10 py-12 text-white">
         <div className="container text-center">
           <p className="text-white/60">
-            © 2026 Kailasa Trails. All rights reserved.
+            © 2026 Kailasa Trails. All rights reserved. • MSME Udyam Reg: <span className="font-mono text-white/75">UDYAM-TS-08-0113299</span>
           </p>
         </div>
       </footer>

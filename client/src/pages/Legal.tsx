@@ -67,7 +67,7 @@ export default function Legal({ type }: LegalPageProps) {
                 : "Expedition Terms of Service & Agreement"}
             </h1>
             <p className="text-white/60 text-sm mt-1">
-              Kailasa Trails Wilderness Guidelines • Last Updated 2026
+              Kailasa Trails Wilderness Guidelines • MSME Udyam Reg: <span className="font-mono text-white/80">UDYAM-TS-08-0113299</span>
             </p>
           </div>
         </div>
@@ -205,7 +205,7 @@ export default function Legal({ type }: LegalPageProps) {
       </main>
 
       <footer className="border-t border-white/10 py-8 text-center text-xs text-white/50">
-        © 2026 Kailasa Trails. All rights reserved. • Contact: +91 94406 50253
+        © 2026 Kailasa Trails. All rights reserved. • MSME Udyam Reg: UDYAM-TS-08-0113299 • Contact: +91 94406 50253
       </footer>
     </div>
   );

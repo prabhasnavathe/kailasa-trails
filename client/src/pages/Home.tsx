@@ -1337,9 +1337,13 @@ export default function Home() {
                   <p className="text-xs text-primary">TRAILS</p>
                 </div>
               </div>
-              <p className="text-white/60 text-sm">
+              <p className="text-white/60 text-sm mb-4">
                 Conquer your own peak with Kailasa Trails
               </p>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-400/25 text-xs text-emerald-300 font-medium">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+                <span>Govt. of India MSME Reg: <strong className="font-mono text-white/90">UDYAM-TS-08-0113299</strong></span>
+              </div>
             </div>
             <div>
               <h5 className="font-bold text-white mb-4">Company</h5>
@@ -1461,8 +1465,8 @@ export default function Home() {
           </div>
 
           <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between">
-            <p className="text-sm text-white/60">
-              © 2026 Kailasa Trails. All rights reserved.
+            <p className="text-sm text-white/60 text-center md:text-left">
+              © 2026 Kailasa Trails. All rights reserved. • MSME Udyam Reg: <span className="font-mono text-white/75">UDYAM-TS-08-0113299</span>
             </p>
             <div className="flex items-center gap-6 mt-4 md:mt-0">
               <button

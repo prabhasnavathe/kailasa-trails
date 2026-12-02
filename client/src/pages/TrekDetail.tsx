@@ -790,6 +790,10 @@ export default function TrekDetail() {
               kailasatrails@gmail.com
             </a>
           </p>
+          <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-xs text-emerald-300 font-medium">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Govt. of India MSME Reg: <strong className="font-mono text-white/90">UDYAM-TS-08-0113299</strong></span>
+          </div>
           <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 text-xs text-white/50">
             <button
               type="button"

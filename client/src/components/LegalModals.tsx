@@ -31,7 +31,7 @@ export function PrivacyPolicyDialog({ open, onOpenChange }: ModalProps) {
                 Privacy & Data Protection Policy
               </DialogTitle>
               <DialogDescription className="text-white/60 text-xs mt-0.5">
-                Kailasa Trails — Last updated January 2026
+                Kailasa Trails (MSME Udyam Reg: UDYAM-TS-08-0113299) — Last updated 2026
               </DialogDescription>
             </div>
           </div>
@@ -140,7 +140,7 @@ export function TermsOfServiceDialog({ open, onOpenChange }: ModalProps) {
                 Expedition Terms of Service
               </DialogTitle>
               <DialogDescription className="text-white/60 text-xs mt-0.5">
-                Kailasa Trails — Booking Agreement & Mountain Guidelines
+                Kailasa Trails (MSME Udyam Reg: UDYAM-TS-08-0113299) — Booking Agreement & Mountain Guidelines
               </DialogDescription>
             </div>
           </div>
