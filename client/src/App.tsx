@@ -7,6 +7,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import TrekDetail from "./pages/TrekDetail";
+import Events from "./pages/Events";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Gallery from "./pages/Gallery";
@@ -44,6 +45,7 @@ function Router() {
       <Switch>
         <Route path={"/"} component={Home} />
         <Route path={"/trek/:slug"} component={TrekDetail} />
+        <Route path={"/events"} component={Events} />
         <Route path={"/blog"} component={Blog} />
         <Route path={"/blog/:slug"} component={BlogPost} />
         <Route path={"/gallery"} component={Gallery} />
