@@ -469,10 +469,11 @@ export default function Home() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url('/manus-storage/hero-mountain-dawn_3c01f024.png')",
+              "url('/manus-storage/hero-snow-peaks-hd.jpg')",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/85" />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/45 via-slate-950/20 to-slate-950/80" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(2,6,23,0.45)_0%,transparent_72%)] pointer-events-none" />
 
         {/* Interactive Small Snow Antigravity Atmosphere (Reacts dynamically to cursor movement) */}
         <AntigravityCursorField className="z-[2] opacity-95" particleCount={560} interactiveRadius={185} />
