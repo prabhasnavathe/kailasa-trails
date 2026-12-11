@@ -351,10 +351,10 @@ export default function Home() {
                 <Link
                   href="/events"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2 p-3 rounded-xl bg-orange-50 border border-orange-200/80 text-orange-700 font-bold hover:bg-orange-100 transition-colors"
+                  className="flex items-center gap-2 p-3 rounded-xl bg-rose-50 border border-rose-200/80 text-rose-700 font-bold hover:bg-rose-100 transition-colors"
                 >
-                  <Flame className="w-4 h-4 text-orange-500 animate-pulse" />
-                  <span>Events (₹149)</span>
+                  <Flame className="w-4 h-4 text-rose-500" />
+                  <span>Events (Sold Out)</span>
                 </Link>
                 <a
                   href="#weather"
@@ -527,21 +527,20 @@ export default function Home() {
             <LiveSummitWeather />
           </div>
 
-          {/* Live Community Event Spotlight Banner */}
-          <div className="mb-14 p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-orange-950/70 via-slate-900 to-amber-950/50 border border-orange-500/35 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          {/* Community Event Spotlight Banner */}
+          <div className="mb-14 p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-rose-950/50 via-slate-900 to-orange-950/35 border border-rose-500/35 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="flex items-start sm:items-center gap-4">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border border-amber-400/40 flex-shrink-0 shadow-lg bg-black">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border border-rose-400/40 flex-shrink-0 shadow-lg bg-black">
                 <img
                   src="/manus-storage/campfire-nights-poster.jpg"
                   alt="Campfire Nights"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover opacity-90"
                 />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-300 text-[11px] font-bold uppercase tracking-wider">
-                    <Flame className="w-3 h-3 text-orange-400 animate-pulse" />
-                    Special Local Event
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/50 text-rose-200 text-[11px] font-extrabold uppercase tracking-wider">
+                    Sold Out · Bookings Closed
                   </span>
                   <span className="text-xs font-semibold text-amber-300">
                     13 Dec 2026 · 5:30 PM – 8:00 PM · Nizamabad
@@ -552,7 +551,7 @@ export default function Home() {
                 </h4>
                 <p className="text-xs sm:text-sm text-white/75 mt-0.5">
                   Cozy Campfire, Live Music &amp; Jamming + Chicken Kebab / Paneer Grill ·{" "}
-                  <strong className="text-amber-300">₹149 Only (Instant Email Pass)</strong>
+                  <strong className="text-rose-300">All Passes Sold Out (Housefull)</strong>
                 </p>
               </div>
             </div>
@@ -565,14 +564,9 @@ export default function Home() {
               >
                 View Event Details
               </Button>
-              <a
-                href="https://rzp.io/rzp/OwALcsIk"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-orange-500/20 transition-all hover:scale-[1.02]"
-              >
-                Book Pass · ₹149 <ArrowRight className="w-4 h-4" />
-              </a>
+              <span className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 border border-white/15 text-white/70 font-bold text-sm cursor-not-allowed select-none">
+                Passes Sold Out
+              </span>
             </div>
           </div>
 

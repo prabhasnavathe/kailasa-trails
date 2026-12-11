@@ -34,6 +34,8 @@ export default function Events() {
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [showTermsModal, setShowTermsModal] = useState(false);
 
+  const liveEvent = events.find((e) => e.status === "live");
+
   return (
     <div className="min-h-screen bg-slate-950 text-white overflow-x-hidden w-full max-w-full">
       {/* Header Navigation */}
@@ -73,15 +75,22 @@ export default function Events() {
             >
               Explore Himalayan Treks
             </Button>
-            <a
-              href="https://rzp.io/rzp/OwALcsIk"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-all"
-            >
-              <Ticket className="w-4 h-4" />
-              <span>Book Pass · ₹149</span>
-            </a>
+            {liveEvent ? (
+              <a
+                href={liveEvent.razorpayUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-all"
+              >
+                <Ticket className="w-4 h-4" />
+                <span>Book Pass · ₹{liveEvent.price}</span>
+              </a>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-rose-100 border border-rose-300 text-rose-800 font-bold text-xs sm:text-sm">
+                <Ticket className="w-4 h-4" />
+                <span>Passes Sold Out</span>
+              </span>
+            )}
           </div>
         </div>
       </header>
@@ -104,8 +113,7 @@ export default function Events() {
           </h1>
           <p className="text-base sm:text-xl text-white/75 max-w-2xl mx-auto leading-relaxed">
             Music, grill sessions, mountain stories, and trekker meetups hosted by
-            Kailasa Trails. Book your entry pass online in 30 seconds and receive
-            your pass instantly via email.
+            Kailasa Trails.
           </p>
         </div>
       </section>
@@ -113,7 +121,9 @@ export default function Events() {
       {/* Active Events List */}
       <section className="pb-20 pt-4">
         <div className="container max-w-6xl space-y-12">
-          {events.map((event) => (
+          {events.map((event) => {
+            const isSoldOut = event.status === "sold-out";
+            return (
             <Card
               key={event.id}
               className="bg-gradient-to-br from-slate-900 via-slate-900 to-orange-950/25 border border-orange-500/25 rounded-3xl overflow-hidden shadow-2xl p-5 sm:p-8 lg:p-10 text-white"
@@ -131,10 +141,16 @@ export default function Events() {
                       className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                     <div className="absolute top-3 left-3">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/90 text-white font-bold text-xs shadow-lg backdrop-blur-sm">
-                        <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-                        Bookings Open
-                      </span>
+                      {isSoldOut ? (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-600/95 text-white font-extrabold text-xs shadow-lg backdrop-blur-sm uppercase tracking-wider">
+                          Sold Out · Housefull
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/90 text-white font-bold text-xs shadow-lg backdrop-blur-sm">
+                          <span className="w-2 h-2 rounded-full bg-white animate-ping" />
+                          Bookings Open
+                        </span>
+                      )}
                     </div>
                     <div className="absolute bottom-3 right-3">
                       <span className="px-3 py-1 rounded-full bg-black/75 border border-white/20 text-white/90 text-xs font-medium backdrop-blur-sm">
@@ -236,24 +252,52 @@ export default function Events() {
                       </div>
                     </div>
 
-                    {/* Email Pass Delivery Banner */}
-                    <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 flex items-start gap-3 mb-6">
-                      <Mail className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
-                      <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+                    {/* Pass Delivery / Sold Out Status Banner */}
+                    <div
+                      className={`p-4 rounded-2xl flex items-start gap-3 mb-6 border ${
+                        isSoldOut
+                          ? "bg-rose-500/10 border-rose-400/35"
+                          : "bg-emerald-500/10 border-emerald-400/30"
+                      }`}
+                    >
+                      <Mail
+                        className={`w-5 h-5 mt-0.5 flex-shrink-0 ${
+                          isSoldOut ? "text-rose-400" : "text-emerald-400"
+                        }`}
+                      />
+                      <p
+                        className={`text-xs sm:text-sm leading-relaxed ${
+                          isSoldOut ? "text-rose-100/95" : "text-emerald-100/90"
+                        }`}
+                      >
                         {event.passDeliveryNote}
                       </p>
                     </div>
                   </div>
 
                   {/* Pricing & Booking Action Box */}
-                  <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-slate-900 border border-amber-400/35">
+                  <div
+                    className={`p-5 sm:p-6 rounded-2xl border ${
+                      isSoldOut
+                        ? "bg-gradient-to-r from-rose-950/50 via-slate-900 to-slate-900 border-rose-500/35"
+                        : "bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-slate-900 border-amber-400/35"
+                    }`}
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
                       <div>
-                        <p className="text-xs uppercase tracking-wider text-amber-300 font-bold mb-1">
+                        <p
+                          className={`text-xs uppercase tracking-wider font-bold mb-1 ${
+                            isSoldOut ? "text-rose-300" : "text-amber-300"
+                          }`}
+                        >
                           Entry Pass Price
                         </p>
                         <div className="flex items-baseline gap-2.5">
-                          <span className="text-4xl font-extrabold text-white">
+                          <span
+                            className={`text-4xl font-extrabold ${
+                              isSoldOut ? "text-white/60 line-through" : "text-white"
+                            }`}
+                          >
                             ₹{event.price}
                           </span>
                           <span className="text-sm text-white/70">
@@ -261,56 +305,91 @@ export default function Events() {
                           </span>
                         </div>
                       </div>
-                      <span className="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
-                        Instant Email PDF Pass
-                      </span>
+                      {isSoldOut ? (
+                        <span className="px-3.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs font-extrabold uppercase tracking-wider">
+                          Sold Out · Bookings Closed
+                        </span>
+                      ) : (
+                        <span className="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+                          Instant Email PDF Pass
+                        </span>
+                      )}
                     </div>
 
-                    <div className="flex flex-col sm:flex-row gap-3">
-                      <a
-                        href={event.razorpayUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-base shadow-lg shadow-orange-500/25 transition-all hover:scale-[1.01]"
-                      >
-                        <Ticket className="w-5 h-5" />
-                        Book Entry Pass Now — ₹{event.price}
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
+                    {isSoldOut ? (
+                      <div className="space-y-3">
+                        <div className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/10 border border-white/15 text-white/75 font-extrabold text-base cursor-not-allowed select-none">
+                          <Ticket className="w-5 h-5 text-rose-400" />
+                          Passes Sold Out — No More Open for Bookings
+                        </div>
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10 text-xs text-white/65">
+                          <span className="inline-flex items-center gap-1.5">
+                            <ShieldCheck className="w-4 h-4 text-amber-400" />
+                            All slots filled for 13th Dec 2026
+                          </span>
+                          <a
+                            href={`https://wa.me/919440650253?text=${encodeURIComponent(
+                              `Hi Kailasa Trails! I saw ${event.title} is sold out — please notify me for your next Campfire Nights edition!`
+                            )}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-4"
+                          >
+                            <MessageCircle className="w-3.5 h-3.5" />
+                            Notify Me for Next Event
+                          </a>
+                        </div>
+                      </div>
+                    ) : (
+                      <>
+                        <div className="flex flex-col sm:flex-row gap-3">
+                          <a
+                            href={event.razorpayUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-base shadow-lg shadow-orange-500/25 transition-all hover:scale-[1.01]"
+                          >
+                            <Ticket className="w-5 h-5" />
+                            Book Entry Pass Now — ₹{event.price}
+                            <ExternalLink className="w-4 h-4" />
+                          </a>
 
-                      <Button
-                        type="button"
-                        variant="outline"
-                        onClick={() => setShowQrModal(true)}
-                        className="border-amber-400/40 bg-white/5 hover:bg-white/10 text-amber-300 font-semibold py-4 px-5 rounded-xl h-auto"
-                      >
-                        <QrCode className="w-5 h-5 mr-2" />
-                        Scan QR to Pay
-                      </Button>
-                    </div>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => setShowQrModal(true)}
+                            className="border-amber-400/40 bg-white/5 hover:bg-white/10 text-amber-300 font-semibold py-4 px-5 rounded-xl h-auto"
+                          >
+                            <QrCode className="w-5 h-5 mr-2" />
+                            Scan QR to Pay
+                          </Button>
+                        </div>
 
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10 text-xs text-white/65">
-                      <span className="inline-flex items-center gap-1.5">
-                        <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                        Secured by Razorpay · UPI, GPay, PhonePe &amp; Cards
-                      </span>
-                      <a
-                        href={`https://wa.me/919440650253?text=${encodeURIComponent(
-                          `Hi Kailasa Trails! I'd like to enquire / book group passes for ${event.title} on ${event.dateDisplay} at ${event.venueName} (₹${event.price}/pass).`
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold underline underline-offset-4"
-                      >
-                        <MessageCircle className="w-3.5 h-3.5" />
-                        Group Booking / Help on WhatsApp
-                      </a>
-                    </div>
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10 text-xs text-white/65">
+                          <span className="inline-flex items-center gap-1.5">
+                            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                            Secured by Razorpay · UPI, GPay, PhonePe &amp; Cards
+                          </span>
+                          <a
+                            href={`https://wa.me/919440650253?text=${encodeURIComponent(
+                              `Hi Kailasa Trails! I'd like to enquire / book group passes for ${event.title} on ${event.dateDisplay} at ${event.venueName} (₹${event.price}/pass).`
+                            )}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold underline underline-offset-4"
+                          >
+                            <MessageCircle className="w-3.5 h-3.5" />
+                            Group Booking / Help on WhatsApp
+                          </a>
+                        </div>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
             </Card>
-          ))}
+            );
+          })}
 
           {/* Group / Trek Promo Cross-Sell */}
           <div className="p-6 sm:p-8 rounded-3xl bg-white/[0.03] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
@@ -397,7 +476,7 @@ export default function Events() {
       </footer>
 
       {/* QR Code Modal for Desktop Scanning */}
-      {showQrModal && (
+      {showQrModal && liveEvent && (
         <div
           className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
           onClick={() => setShowQrModal(false)}
@@ -415,15 +494,15 @@ export default function Events() {
               <X className="w-4 h-4" />
             </button>
             <p className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-1">
-              Scan &amp; Pay ₹149
+              Scan &amp; Pay ₹{liveEvent.price}
             </p>
             <h4 className="text-lg font-extrabold text-white mb-4">
-              Campfire Nights Entry Pass
+              {liveEvent.title} Entry Pass
             </h4>
             <div className="bg-white p-3 rounded-2xl inline-block shadow-lg mb-4">
               <img
-                src="/manus-storage/campfire-nights-qr.png"
-                alt="Campfire Nights Razorpay QR Code"
+                src={liveEvent.qrImage}
+                alt={`${liveEvent.title} Razorpay QR Code`}
                 className="w-56 h-56 object-contain"
               />
             </div>
@@ -432,7 +511,7 @@ export default function Events() {
               will be sent straight to your email.
             </p>
             <a
-              href="https://rzp.io/rzp/OwALcsIk"
+              href={liveEvent.razorpayUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm"

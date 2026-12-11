@@ -49,7 +49,7 @@ export const events: KailasaEvent[] = [
       "Meet fellow trekkers & adventure lovers in Nizamabad",
     ],
     passDeliveryNote:
-      "Instant Entry Pass: Right after paying ₹149 via Razorpay, your official PDF Entry Pass is automatically emailed to you. Present that email PDF at the Manna's Kitchen entry gate.",
-    status: "live",
+      "All Passes Sold Out: Thank you for the overwhelming response! Bookings for Campfire Nights (13 Dec 2026) are officially closed. Confirmed pass holders should present their Razorpay PDF Entry Pass at the Manna's Kitchen entry gate.",
+    status: "sold-out",
   },
 ];
