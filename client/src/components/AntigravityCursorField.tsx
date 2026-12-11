@@ -213,54 +213,45 @@ export default function AntigravityCursorField({
         p.x += swayX;
         p.y += p.driftSpeedY;
 
-        // 2. Cursor movement repulsion & fluid swirl
-        if (mouse.isHovering) {
+        // 2. Smooth fluid breeze only when cursor is actively moving (never freezes or traps falling snow)
+        if (mouse.isHovering && mouse.speed > 1.2) {
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;
+          const wakeRadius = Math.min(interactiveRadius, 120);
           const distSq = dx * dx + dy * dy;
 
-          if (distSq < radiusSq && distSq > 0.01) {
+          if (distSq < wakeRadius * wakeRadius && distSq > 1) {
             const dist = Math.sqrt(distSq);
-            // Non-linear bubble force (soft edge, strong near cursor)
-            const force = (1 - dist / interactiveRadius);
-            const forceSq = force * force;
+            const falloff = 1 - dist / wakeRadius;
+            const speedFactor = Math.min(1.5, mouse.speed / 18);
 
-            // Push snow away from cursor
+            // Gentle breeze carried along mouse movement + slight horizontal scatter
             const nx = dx / dist;
-            const ny = dy / dist;
-            const repulseMultiplier = 14 * (1 + p.depth * 0.4);
-            p.vx += nx * forceSq * repulseMultiplier;
-            p.vy += ny * forceSq * repulseMultiplier;
-
-            // Swirl / drag in mouse moving direction
-            if (mouse.speed > 0.5) {
-              const dragFactor = force * 0.35;
-              p.vx += mouse.vx * dragFactor;
-              p.vy += mouse.vy * dragFactor;
-            }
+            p.vx += (mouse.vx * 0.14 + nx * 1.4 * speedFactor) * falloff * falloff;
+            p.vy += mouse.vy * 0.10 * falloff * falloff;
           }
         }
 
-        // 3. Click shockwave interaction
+        // 3. Subtle click breeze ripple
         for (let rIdx = 0; rIdx < ripples.length; rIdx++) {
           const rp = ripples[rIdx];
           const rdx = p.x - rp.x;
           const rdy = p.y - rp.y;
           const rdist = Math.hypot(rdx, rdy);
           const diff = Math.abs(rdist - rp.radius);
-          if (diff < 40 && rdist > 0.1) {
-            const rforce = (1 - diff / 40) * rp.strength;
+          if (diff < 36 && rdist > 0.1) {
+            const rforce = (1 - diff / 36) * (rp.strength * 0.35);
             p.vx += (rdx / rdist) * rforce;
-            p.vy += (rdy / rdist) * rforce;
+            p.vy += (rdy / rdist) * rforce * 0.5;
           }
         }
 
-        // 4. Air resistance & velocity damping
-        p.vx *= 0.90;
+        // 4. Air resistance & velocity damping (always allow steady downward fall)
+        p.vx *= 0.92;
         p.vy *= 0.90;
 
         p.x += p.vx;
-        p.y += p.vy;
+        p.y += Math.max(-0.2, p.vy);
 
         // 5. Wrap around screen edges seamlessly
         if (p.y > height + 10) {
@@ -278,26 +269,18 @@ export default function AntigravityCursorField({
           p.x = width + 10;
         }
 
-        // 6. Visual brightness amplification near disturbance
+        // 6. Visual brightness amplification near breeze
         const curSpeed = Math.hypot(p.vx, p.vy);
         const disturbance = Math.min(1, curSpeed / 6);
-        const dynamicAlpha = Math.min(1, p.baseAlpha + disturbance * 0.4);
+        const dynamicAlpha = Math.min(1, p.baseAlpha + disturbance * 0.35);
 
-        // 7. Draw small circular snow particle
+        // 7. Draw crisp circular snow particle (no expensive per-particle shadowBlur)
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-
-        if (disturbance > 0.25 || p.depth === 2) {
-          // Subtle frosty luminescence
-          ctx.shadowColor = "rgba(224, 242, 254, 0.85)";
-          ctx.shadowBlur = 4 + p.depth * 2;
-          ctx.fillStyle = `rgba(255, 255, 255, ${dynamicAlpha})`;
-        } else {
-          ctx.shadowBlur = 0;
-          // Soft alpine white with hint of ice cyan
-          ctx.fillStyle = `rgba(240, 249, 255, ${dynamicAlpha})`;
-        }
-
+        ctx.fillStyle =
+          disturbance > 0.25 || p.depth === 2
+            ? `rgba(255, 255, 255, ${dynamicAlpha})`
+            : `rgba(240, 249, 255, ${dynamicAlpha})`;
         ctx.fill();
       }
 
