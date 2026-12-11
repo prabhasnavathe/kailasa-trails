@@ -834,7 +834,11 @@ export default function SummitRushGame() {
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
-          className="w-full block cursor-crosshair select-none touch-none"
+          className={`w-full block select-none ${
+            gameState === "playing"
+              ? "cursor-crosshair touch-none"
+              : "pointer-events-none touch-pan-y"
+          }`}
         />
 
         {/* In-Game Controls Hint Overlay */}
@@ -848,8 +852,8 @@ export default function SummitRushGame() {
 
         {/* Start Game Screen */}
         {gameState === "idle" && (
-          <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-md overflow-y-auto overscroll-contain p-4 sm:p-6 text-center animate-in fade-in flex flex-col items-center">
-            <div className="my-auto flex flex-col items-center w-full max-w-md py-4">
+          <div className="absolute inset-0 bg-slate-950/90 p-4 sm:p-6 text-center animate-in fade-in flex flex-col items-center justify-center touch-pan-y">
+            <div className="flex flex-col items-center w-full max-w-md py-2">
               <div className="p-3 sm:p-4 rounded-3xl bg-amber-400/20 border border-amber-400/30 text-amber-300 mb-3 shadow-xl">
                 <Mountain className="w-10 h-10 sm:w-12 sm:h-12" />
               </div>
@@ -872,8 +876,8 @@ export default function SummitRushGame() {
 
         {/* Game Over Screen */}
         {gameState === "gameover" && (
-          <div className="absolute inset-0 bg-slate-950/90 backdrop-blur-md overflow-y-auto overscroll-contain p-4 sm:p-6 text-center animate-in zoom-in-95 duration-200 flex flex-col items-center">
-            <div className="my-auto flex flex-col items-center w-full max-w-md py-4">
+          <div className="absolute inset-0 bg-slate-950/92 p-4 sm:p-6 text-center animate-in zoom-in-95 duration-200 flex flex-col items-center justify-center touch-pan-y">
+            <div className="flex flex-col items-center w-full max-w-md py-2">
               <div className="p-3 rounded-full bg-red-500/20 border border-red-500/30 text-red-400 mb-3">
                 <RotateCcw className="w-8 h-8 animate-spin" style={{ animationDuration: "8s" }} />
               </div>
@@ -894,7 +898,7 @@ export default function SummitRushGame() {
 
         {/* Victory Screen - 13,549 FT Reached - ₹500 Voucher */}
         {gameState === "victory" && (
-          <div className="absolute inset-0 bg-slate-950/95 backdrop-blur-xl overflow-y-auto overscroll-contain p-4 sm:p-6 text-center animate-in zoom-in-95 duration-300 flex flex-col items-center">
+          <div className="absolute inset-0 bg-slate-950/95 overflow-y-auto touch-pan-y p-4 sm:p-6 text-center animate-in zoom-in-95 duration-300 flex flex-col items-center">
             <div className="my-auto flex flex-col items-center w-full max-w-lg py-2">
               <div className="p-3 sm:p-4 rounded-3xl bg-amber-400/20 border border-amber-400/40 text-amber-300 mb-2 sm:mb-3 shadow-2xl animate-bounce">
                 <Award className="w-10 h-10 sm:w-12 sm:h-12" />
