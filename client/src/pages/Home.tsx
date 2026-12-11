@@ -1399,9 +1399,15 @@ export default function Home() {
               <p className="text-white/60 text-sm mb-4">
                 Conquer your own peak with Kailasa Trails
               </p>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-400/25 text-xs text-emerald-300 font-medium">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
-                <span>Govt. of India MSME Reg: <strong className="font-mono text-white/90">UDYAM-TS-08-0113299</strong></span>
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-400/25 text-xs text-emerald-300 font-medium">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+                  <span>Govt. of India MSME Reg: <strong className="font-mono text-white/90">UDYAM-TS-08-0113299</strong></span>
+                </div>
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-400/25 text-xs text-amber-300 font-medium">
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
+                  <span>Ministry of Tourism NIDHI ID: <strong className="font-mono text-white/90">ETS000274</strong></span>
+                </div>
               </div>
             </div>
             <div>
@@ -1533,7 +1539,7 @@ export default function Home() {
 
           <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between">
             <p className="text-sm text-white/60 text-center md:text-left">
-              © 2026 Kailasa Trails. All rights reserved. • MSME Udyam Reg: <span className="font-mono text-white/75">UDYAM-TS-08-0113299</span>
+              © 2026 Kailasa Trails. All rights reserved. • MSME Udyam: <span className="font-mono text-white/75">UDYAM-TS-08-0113299</span> • NIDHI ID: <span className="font-mono text-white/75">ETS000274</span>
             </p>
             <div className="flex items-center gap-6 mt-4 md:mt-0">
               <button
