@@ -573,14 +573,14 @@ export default function Home() {
 
           <div className="mb-12">
             <p className="text-primary font-semibold tracking-widest uppercase text-sm mb-4">
-              Handpicked Expeditions
+              Handpicked Expeditions &amp; Tour Packages
             </p>
             <h3 className="text-6xl md:text-7xl font-bold mb-6">
-              Featured Treks
+              Featured Treks &amp; Tours
             </h3>
             <p className="text-xl text-white/70 max-w-2xl">
-              Each expedition is carefully curated for those who seek authentic
-              experiences and genuine wilderness encounters
+              Each expedition and fixed departure package is carefully curated for authentic
+              Himalayan encounters
             </p>
           </div>
 
@@ -684,6 +684,12 @@ export default function Home() {
                           <span className="px-3 py-0.5 rounded-full text-xs font-semibold bg-white/10 text-white/80 border border-white/10">
                             Best Season: {trek.bestSeason.join(", ")}
                           </span>
+                          {trek.departureBadge && (
+                            <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-gradient-to-r from-cyan-500/25 to-blue-500/25 text-cyan-200 border border-cyan-400/40 inline-flex items-center gap-1.5 shadow-sm">
+                              <span>🚐</span>
+                              <span>{trek.departureBadge}</span>
+                            </span>
+                          )}
                           {trek.batches && trek.batches.map((batch, bIdx) => (
                             <span
                               key={bIdx}
@@ -719,7 +725,7 @@ export default function Home() {
                           </div>
                           <div className="flex items-center gap-2.5 text-xs sm:text-sm text-white/80">
                             <ShieldCheck className="h-4 w-4 text-emerald-400 flex-shrink-0" />
-                            <span>Certified Guides & Safety Gear</span>
+                            <span>{trek.cardHighlight ?? "Certified Guides & Safety Gear"}</span>
                           </div>
                         </div>
                       </div>

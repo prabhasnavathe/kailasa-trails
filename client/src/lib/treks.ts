@@ -4,6 +4,7 @@ export interface TrekDay {
   description: string;
   altitude?: string;
   distance?: string;
+  image?: string;
 }
 
 export interface TrekBatch {
@@ -38,9 +39,168 @@ export interface Trek {
   batches?: TrekBatch[];
   priceIncludesGst?: boolean;
   advanceAmount?: number;
+  departureBadge?: string;
+  cardHighlight?: string;
+  bookingSummaryNote?: string;
+  packageSpecs?: { label: string; value: string }[];
+  policies?: string[];
+  commercialNotes?: string[];
+  galleryImages?: { url: string; caption: string }[];
 }
 
 export const treks: Trek[] = [
+  {
+    "id": "manali-kasol-solang-sissu-tour",
+    "name": "Manali • Kasol • Solang • Atal Tunnel • Sissu • Koksar",
+    "slug": "manali-kasol-solang-sissu-tour",
+    "region": "Himachal Pradesh · Ex-Akshardham, Delhi",
+    "difficulty": "Easy",
+    "duration": 6,
+    "groupSize": {
+      "min": 16,
+      "max": 25
+    },
+    "price": 7999,
+    "currency": "INR",
+    "priceIncludesGst": false,
+    "advanceAmount": 1000,
+    "departureBadge": "Fixed Departure 2027 · Daily & Every Friday",
+    "cardHighlight": "Tempo Traveller · 2N Hotel + 1N Camp · 6 Veg Meals",
+    "bookingSummaryNote": "Delhi–Delhi Tempo Traveller, 2N Manali hotel, 1N Kasol camp, 3 breakfasts & 3 veg dinners included",
+    "image": "/manus-storage/manali-solang-cover.jpg",
+    "shortDescription": "5 Nights / 6 Days fixed departure package from Akshardham, Delhi by Tempo Traveller — covering Old Manali, Hadimba Temple, Solang Valley, Atal Tunnel, Sissu, Koksar Snow Point, Kullu Valley, Kasol riverside bonfire camping & Manikaran Sahib.",
+    "fullDescription": "Our Manali • Kasol • Solang • Atal Tunnel • Sissu • Koksar Fixed Departure Package (5 Nights / 6 Days) offers an all-in-one Himachal winter and valley circuit departing daily and every Friday from Akshardham, Delhi by Tempo Traveller. Stay 2 Nights in Manali exploring Hadimba Devi Temple, Vashisht Temple, Club House, Old Manali, Tibetan Monastery, and Mall Road, venture through the iconic Atal Tunnel to Solang Valley, Sissu, and Koksar Snow Points, enjoy 1 Night of riverside camping with bonfire in Kasol, and visit Kasol Market, Parvati Valley, Manikaran Sahib Gurudwara, and Hot Water Springs — complete with Triple & Quad sharing stay, 3 breakfasts, and 3 dinners.",
+    "packageSpecs": [
+      { "label": "Duration", "value": "5 Nights / 6 Days" },
+      { "label": "Regular Rate", "value": "₹7,999/- Per Person (+ 5% GST)" },
+      { "label": "Group Capacity", "value": "16–25 Pax" },
+      { "label": "Departures", "value": "Daily & Every Friday" },
+      { "label": "Pickup & Drop", "value": "Akshardham, Delhi" },
+      { "label": "Transportation", "value": "Delhi to Delhi Tempo Traveller" },
+      { "label": "Manali Hotel", "value": "2 Nights" },
+      { "label": "Kasol Camping", "value": "1 Night" },
+      { "label": "Overnight Journey", "value": "2 Nights" },
+      { "label": "Accommodation & Meals", "value": "Triple & Quad · 3 Breakfasts & 3 Dinners (Veg)" }
+    ],
+    "highlights": [
+      "Exclusive Regular Season Rate: ₹7,999/- Per Person (5% GST extra as applicable)",
+      "Daily & Every Friday Fixed Departures from Akshardham, Delhi (16–25 Pax capacity)",
+      "Complete Delhi-to-Delhi transportation & scheduled sightseeing by the same Tempo Traveller",
+      "2 Nights Manali Hotel + 1 Night Kasol Riverside Camping + 2 Nights Overnight Journey",
+      "Solang Valley, Atal Tunnel, Sissu Valley & Koksar Snow Point circuit",
+      "Manali local sightseeing: Hadimba Devi Temple, Vashisht Temple, Club House, Old Manali, Tibetan Monastery & Mall Road",
+      "Kullu Valley drive, evening bonfire at Kasol campsite (subject to local permissions), Manikaran Sahib & Hot Water Springs",
+      "Dedicated Ground Operations, Local Support Team & Tour Captain from Manali (if required)"
+    ],
+    "galleryImages": [
+      { "url": "/manus-storage/manali-beas-sunrise.jpg", "caption": "Beas River Valley Gateway to Manali" },
+      { "url": "/manus-storage/manali-hadimba-temple.jpg", "caption": "Hadimba Devi Temple, Old Manali" },
+      { "url": "/manus-storage/manali-solang-cover.jpg", "caption": "Solang Valley & Sissu Winter Peaks" },
+      { "url": "/manus-storage/manali-atal-tunnel.jpg", "caption": "Atal Tunnel & Koksar Circuit" },
+      { "url": "/manus-storage/manali-kasol-camping.jpg", "caption": "Kasol Riverside Camping & Bonfire" },
+      { "url": "/manus-storage/manali-manikaran-sahib.jpg", "caption": "Manikaran Sahib Gurudwara & Hot Springs" }
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Delhi to Manali",
+        "description": "Evening departure from Akshardham, Delhi. Transportation by dedicated Tempo Traveller for an overnight mountain journey to Manali.",
+        "altitude": "Ex-Akshardham, Delhi",
+        "distance": "Tempo Traveller · Overnight",
+        "image": "/manus-storage/manali-beas-sunrise.jpg"
+      },
+      {
+        "day": 2,
+        "title": "Manali Arrival & Local Sightseeing",
+        "description": "Arrival in Manali and hotel check-in as per standard check-in time. Afternoon sightseeing covering Hadimba Devi Temple, Vashisht Temple, Club House, Old Manali, Tibetan Monastery, and Mall Road. Dinner and overnight hotel stay.",
+        "altitude": "6,725 ft",
+        "distance": "2N Hotel Stay · Veg Dinner",
+        "image": "/manus-storage/manali-hadimba-temple.jpg"
+      },
+      {
+        "day": 3,
+        "title": "Solang Valley, Atal Tunnel, Sissu & Koksar",
+        "description": "After morning breakfast, head out for Solang Valley sightseeing, Atal Tunnel crossing, Sissu Valley, and Koksar sightseeing with a Snow Point visit up to the permitted vehicle-accessible point. Return to Manali for dinner and overnight hotel stay. Note: Sightseeing is strictly subject to weather, road conditions and local administration permissions.",
+        "altitude": "Up to 10,300+ ft",
+        "distance": "Breakfast & Dinner · Weather Permitting",
+        "image": "/manus-storage/manali-atal-tunnel.jpg"
+      },
+      {
+        "day": 4,
+        "title": "Manali to Kullu & Kasol",
+        "description": "Morning breakfast followed by hotel check-out. Enjoy Kullu Valley sightseeing en route before transferring to Kasol. Campsite check-in, evening bonfire (subject to local permissions), dinner, and overnight riverside camping.",
+        "altitude": "5,180 ft",
+        "distance": "1N Kasol Camp · Breakfast & Dinner",
+        "image": "/manus-storage/manali-kasol-camping.jpg"
+      },
+      {
+        "day": 5,
+        "title": "Kasol, Manikaran & Delhi Departure",
+        "description": "Morning breakfast and campsite check-out. Explore Kasol Market, scenic Parvati Valley, Manikaran Sahib Gurudwara, and the famous Hot Water Springs before evening departure for Delhi on an overnight journey.",
+        "altitude": "5,770 ft",
+        "distance": "Breakfast · Overnight Return",
+        "image": "/manus-storage/manali-manikaran-sahib.jpg"
+      },
+      {
+        "day": 6,
+        "title": "Delhi Arrival",
+        "description": "Morning arrival in Delhi and drop at Akshardham. Tour concludes with Himalayan memories.",
+        "altitude": "Akshardham, Delhi",
+        "distance": "5N / 6D Complete",
+        "image": "/manus-storage/manali-solang-cover.jpg"
+      }
+    ],
+    "includes": [
+      "Complete Delhi to Delhi transportation by Tempo Traveller",
+      "All scheduled sightseeing by the same Tempo Traveller",
+      "2 Nights hotel accommodation in Manali",
+      "1 Night camping accommodation in Kasol",
+      "Triple & Quad Sharing accommodation",
+      "2 Nights overnight journey (Delhi ↔ Manali / Kasol ↔ Delhi)",
+      "3 Breakfasts & 3 Dinners – Vegetarian Meals",
+      "Toll tax and parking charges",
+      "Driver meals and accommodation arrangements",
+      "Bonfire at Kasol campsite, subject to local permissions",
+      "Tour Captain from Manali, if required",
+      "Local ground support and group coordination",
+      "Snow Point sightseeing up to the last permitted vehicle-accessible point"
+    ],
+    "excludes": [
+      "Additional local taxis and shuttle services",
+      "Special 4×4 vehicle charges",
+      "River rafting and paragliding",
+      "Skiing and all other adventure activities",
+      "Snow dresses and boots",
+      "Lunch and non-vegetarian meals",
+      "Entry tickets and personal expenses",
+      "Additional sightseeing outside the itinerary",
+      "Applicable GST (5% extra)"
+    ],
+    "policies": [
+      "The same Tempo Traveller assigned from Delhi will be used throughout the entire tour for all scheduled sightseeing.",
+      "For Hadimba Devi Temple, Vashisht Temple, Mall Road and other restricted locations, transportation will be provided only up to the nearest permitted vehicle-accessible point.",
+      "Guests must walk or arrange their own transportation at their own expense beyond restricted vehicle-access points.",
+      "Solang Valley, Atal Tunnel, Sissu, Koksar and Snow Point sightseeing will strictly depend on weather conditions, snowfall, road accessibility and local administration permissions.",
+      "During heavy snowfall, if vehicles are restricted at Nehru Kund, Palchan or any other checkpoint, sightseeing transportation will be provided only up to the last safely accessible and permitted point.",
+      "No additional local taxi or 4×4 vehicle will be provided under the package.",
+      "Any additional transportation, personal sightseeing or adventure activity will be entirely at the guest's own expense.",
+      "Snowfall and access to specific sightseeing destinations cannot be guaranteed."
+    ],
+    "commercialNotes": [
+      "Regular Season Rate: ₹7,999/- Per Person (5% GST extra, as applicable)",
+      "Group Size: Minimum 16 Pax · Maximum 25 Pax (Fixed Departure Package 2027)",
+      "Special Peak Season Rates: Christmas, New Year, long weekends and peak season rates will be shared separately, subject to availability at group confirmation",
+      "Dedicated Ground Operations with Daily & Weekly Group Handling",
+      "Local Operational & Support Team across Manali & Kasol with Long-Term Travel Agent Partnerships"
+    ],
+    "bestSeason": [
+      "All Year",
+      "Winter Snow",
+      "Daily & Fri"
+    ],
+    "maxAltitude": "10,300+ ft (Sissu / Atal Tunnel)",
+    "totalDistance": "Ex-Akshardham, Delhi (5N / 6D)"
+  },
   {
     "id": "brahmatal-winter-trek",
     "name": "Brahmatal Winter Trek",

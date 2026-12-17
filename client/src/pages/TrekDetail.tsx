@@ -262,6 +262,12 @@ export default function TrekDetail() {
               <div className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-primary/20 text-primary border border-primary/30">
                 {trek.difficulty} Grade · {trek.duration} Days
               </div>
+              {trek.departureBadge && (
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-cyan-500/25 to-blue-500/25 text-cyan-200 border border-cyan-400/40 shadow-md">
+                  <span>🚐</span>
+                  <span>{trek.departureBadge}</span>
+                </div>
+              )}
               {trek.batches && trek.batches.map((batch, bIdx) => (
                 <div
                   key={bIdx}
@@ -321,9 +327,27 @@ export default function TrekDetail() {
       <section className="py-20 bg-white">
         <div className="container max-w-4xl">
           <h2 className="text-3xl font-bold mb-6">Expedition Overview</h2>
-          <p className="text-lg text-muted-foreground leading-relaxed mb-12">
+          <p className="text-lg text-muted-foreground leading-relaxed mb-10">
             {trek.fullDescription}
           </p>
+
+          {trek.packageSpecs && trek.packageSpecs.length > 0 && (
+            <div className="mb-12 grid grid-cols-1 sm:grid-cols-2 gap-3.5 p-5 sm:p-6 rounded-2xl bg-slate-50 border border-border shadow-xs">
+              {trek.packageSpecs.map((spec, idx) => (
+                <div
+                  key={idx}
+                  className="flex flex-col justify-center p-3.5 rounded-xl bg-white border border-border/70"
+                >
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                    {spec.label}
+                  </span>
+                  <span className="text-sm sm:text-base font-bold text-foreground mt-0.5">
+                    {spec.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
 
           <h3 className="text-2xl font-bold mb-6">Key Highlights</h3>
           <div className="grid md:grid-cols-2 gap-4">
@@ -339,6 +363,30 @@ export default function TrekDetail() {
               </div>
             ))}
           </div>
+
+          {trek.galleryImages && trek.galleryImages.length > 0 && (
+            <div className="mt-14">
+              <h3 className="text-2xl font-bold mb-6">Destinations &amp; Highlights Gallery</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                {trek.galleryImages.map((img, idx) => (
+                  <div
+                    key={idx}
+                    className="group relative overflow-hidden rounded-2xl border border-border shadow-sm aspect-[16/10]"
+                  >
+                    <img
+                      src={img.url}
+                      alt={img.caption}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+                    <p className="absolute bottom-3 left-3 right-3 text-xs sm:text-sm font-semibold text-white">
+                      {img.caption}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -378,9 +426,20 @@ export default function TrekDetail() {
                     )}
                   </div>
                 </div>
-                <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                  {day.description}
-                </p>
+                <div className={day.image ? "grid md:grid-cols-12 gap-5 items-center" : ""}>
+                  {day.image && (
+                    <div className="md:col-span-4 overflow-hidden rounded-xl border border-border aspect-[16/10]">
+                      <img
+                        src={day.image}
+                        alt={day.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
+                  <p className={`${day.image ? "md:col-span-8" : ""} text-muted-foreground leading-relaxed text-sm md:text-base`}>
+                    {day.description}
+                  </p>
+                </div>
               </Card>
             ))}
           </div>
@@ -415,6 +474,50 @@ export default function TrekDetail() {
               </ul>
             </div>
           </div>
+
+          {((trek.policies && trek.policies.length > 0) || (trek.commercialNotes && trek.commercialNotes.length > 0)) && (
+            <div className="mt-16 pt-12 border-t border-white/15 space-y-10">
+              {trek.policies && trek.policies.length > 0 && (
+                <div>
+                  <h3 className="text-2xl sm:text-3xl font-bold mb-6 flex items-center gap-2.5 text-amber-300">
+                    <ShieldCheck className="h-7 w-7 text-amber-400" />
+                    Important Transportation &amp; Sightseeing Policy
+                  </h3>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {trek.policies.map((policy, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-start gap-3 p-4 rounded-xl bg-white/5 border border-white/10"
+                      >
+                        <span className="w-6 h-6 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+                          {idx + 1}
+                        </span>
+                        <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+                          {policy}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {trek.commercialNotes && trek.commercialNotes.length > 0 && (
+                <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-800/90 to-slate-950 border border-amber-400/30">
+                  <h3 className="text-xl sm:text-2xl font-bold mb-4 text-white">
+                    Group Rates, Peak Season &amp; Partner Support
+                  </h3>
+                  <ul className="grid md:grid-cols-2 gap-3">
+                    {trek.commercialNotes.map((note, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-white/85">
+                        <CheckCircle2 className="h-5 w-5 text-amber-400 flex-shrink-0 mt-0.5" />
+                        <span>{note}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
@@ -554,7 +657,7 @@ export default function TrekDetail() {
 
               {/* Quick count chips */}
               <div className="flex flex-wrap gap-2 mt-2.5">
-                {[1, 2, 4, 6, 8].map((count) => (
+                {[1, 2, 4, 6, 8, ...((trek.groupSize.max || 20) >= 25 ? [16, 25] : [])].map((count) => (
                   <button
                     key={count}
                     type="button"
@@ -565,7 +668,7 @@ export default function TrekDetail() {
                         : "bg-white border border-border text-foreground hover:bg-slate-100"
                     }`}
                   >
-                    {count} {count === 1 ? "Trekker" : "Trekkers"}
+                    {count} {count === 1 ? "Person" : "People"}
                   </button>
                 ))}
               </div>
@@ -607,7 +710,7 @@ export default function TrekDetail() {
                   </span>
                 </div>
                 <p className="text-[11px] text-muted-foreground/80 pt-1">
-                  Certified guides, forest permits, safety equipment & all trail meals included
+                  {trek.bookingSummaryNote ?? "Certified guides, forest permits, safety equipment & all trail meals included"}
                 </p>
               </div>
             </div>
